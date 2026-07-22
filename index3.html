@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>kyfr · Clarity Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0A0410;
+      --surface: #1A1023;
+      --surface2: #1F1429;
+      --border: rgba(246,243,250,0.08);
+      --border2: rgba(246,243,250,0.15);
+      --cream: #F6F3FA;
+      --cream2: #EAE4F1;
+      --cream3: #BDB0CF;
+      --muted: #7E7193;
+      --amber: #8048F0;
+      --amber2: #9A6BF5;
+      --amber-dim: rgba(128,72,240,0.12);
+      --green: #7FC4A3;
+      --font: 'Outfit', 'Inter', -apple-system, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+      --brand-grad: linear-gradient(135deg, #8048F0 0%, #FF0068 34%, #F900B3 66%, #FF9D00 100%);
+      --r: 24px;
+      --r-sm: 16px;
+      --r-btn: 18px;
+      --amber-grad: linear-gradient(180deg, #9A6BF5 0%, #8048F0 100%);
+      --gold-text: linear-gradient(115deg, #FFD37A 0%, #FF9D00 55%, #FF0068 100%);
+      --card-grad: linear-gradient(160deg, #1B1226 0%, #150C1F 55%, #0D0613 100%);
+      --surface-grad: linear-gradient(170deg, rgba(246,243,250,0.035) 0%, rgba(246,243,250,0.01) 100%);
+      --shadow-soft: 0 4px 24px rgba(0,0,0,0.28);
+      --shadow-lift: 0 10px 40px rgba(0,0,0,0.4);
+      --shadow-glow: 0 8px 28px rgba(128,72,240,0.22);
+      --glass-blur: blur(20px);
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+      --label-track: 0.02em;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0A0410;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── BEZEL ── */
+    .bezel-wrap { position: relative; width: 393px; height: 852px; flex-shrink: 0; }
+    .bezel {
+      position: absolute; inset: -14px;
+      border-radius: 56px;
+      background: linear-gradient(145deg, #3a3a3a 0%, #1a1a1a 40%, #2a2a2a 60%, #111 100%);
+      box-shadow: 0 0 0 1px #000, inset 0 0 0 1px rgba(255,255,255,0.08), 0 40px 120px rgba(0,0,0,0.9), 0 8px 32px rgba(0,0,0,0.6);
+    }
+    .bezel::before { content: ''; position: absolute; inset: 3px; border-radius: 53px; background: #111; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04); }
+    .bezel-vol { position: absolute; left: -18px; top: 140px; width: 4px; height: 36px; background: #2a2a2a; border-radius: 2px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+    .bezel-vol + .bezel-vol { top: 188px; height: 60px; }
+    .bezel-vol + .bezel-vol + .bezel-vol { top: 260px; height: 60px; }
+    .bezel-power { position: absolute; right: -18px; top: 180px; width: 4px; height: 76px; background: #2a2a2a; border-radius: 2px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+    .bezel-island { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 120px; height: 36px; background: #000; border-radius: 20px; z-index: 200; }
+    .status-bar { position: absolute; top: 0; left: 0; right: 0; height: 59px; display: flex; align-items: flex-end; padding: 0 24px 8px; justify-content: space-between; z-index: 150; pointer-events: none; }
+    .status-time { font-size: 15px; font-weight: 600; color: var(--cream); letter-spacing: -0.3px; }
+    .status-icons { display: flex; align-items: center; gap: 6px; }
+    .status-icons svg { width: 16px; height: 12px; fill: var(--cream); }
+
+    /* ── PHONE SCREEN ── */
+    #app {
+      position: absolute; inset: 0; border-radius: 44px; overflow: hidden;
+      background: radial-gradient(ellipse 120% 50% at 50% -5%, rgba(128,72,240,0.07) 0%, transparent 60%), linear-gradient(180deg, #0E0B08 0%, #0A0410 40%, #0A0806 100%);
+      color: var(--cream);
+    }
+    #app::after {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.05; pointer-events: none; z-index: 300;
+    }
+
+    .screen {
+      position: absolute; inset: 0; opacity: 0; pointer-events: none;
+      transform: translateX(24px);
+      transition: opacity 0.32s cubic-bezier(0.4,0,0.2,1), transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
+    }
+    .screen::-webkit-scrollbar { display: none; }
+    .screen.active { opacity: 1; pointer-events: all; transform: translateX(0); }
+    .screen.exit { opacity: 0; transform: translateX(-16px); pointer-events: none; }
+
+    .prog-dots { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 100; pointer-events: none; }
+    .prog-dot { width: 26px; height: 3px; border-radius: 1px; background: rgba(246,243,250,0.14); transition: background 0.3s ease; }
+    .prog-dot.active { background: var(--amber); }
+    .prog-dot.done { background: rgba(128,72,240,0.45); }
+
+    .back {
+      position: absolute; top: 68px; left: 20px; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(246,243,250,0.05); border: 1px solid var(--border); color: var(--cream2);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; font-size: 17px;
+      transition: transform 0.15s var(--ease), background 0.15s ease;
+    }
+    .back:active { transform: scale(0.92); background: rgba(246,243,250,0.09); }
+
+    /* ── SPLASH ── */
+    #screen-splash { display: flex; flex-direction: column; padding: 56px 28px 40px; background: radial-gradient(ellipse at 50% 38%, rgba(128,72,240,0.16) 0%, transparent 65%); text-align: center; }
+    .splash-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .splash-orb {
+      position: relative; width: 76px; height: 76px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #C8BBFA, #8048F0 55%, #4A1590);
+      box-shadow: 0 0 44px rgba(128,72,240,0.32), 0 0 90px rgba(128,72,240,0.1), inset -6px -10px 24px rgba(40,10,80,0.4);
+      margin-bottom: 28px; opacity: 0; transform: translateY(10px) scale(0.9); transition: opacity 0.6s ease, transform 0.6s ease;
+      animation: orb-float 4s ease-in-out infinite;
+    }
+    .splash-orb::before { content: ''; position: absolute; inset: -16px; border-radius: 50%; border: 1px solid rgba(128,72,240,0.2); }
+    .splash-orb::after { content: ''; position: absolute; inset: -32px; border-radius: 50%; border: 1px solid rgba(128,72,240,0.09); }
+    .splash-orb.show { opacity: 1; transform: translateY(0) scale(1); }
+    .splash-mark { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--cream3); margin-bottom: 24px; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .splash-mark.show { opacity: 1; transform: translateY(0); }
+    .splash-headline { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 40px; line-height: 1.16; letter-spacing: -0.5px; color: var(--cream); max-width: 300px; margin-bottom: 16px; opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .splash-headline.show { opacity: 1; transform: translateY(0); }
+    .splash-headline em { color: var(--amber); font-style: italic; }
+    .splash-sub { font-size: 16px; color: var(--cream3); line-height: 1.5; max-width: 240px; opacity: 0; transform: translateY(10px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .splash-sub.show { opacity: 1; transform: translateY(0); }
+    .splash-cta { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .splash-cta.show { opacity: 1; transform: translateY(0); }
+
+    /* ── WELCOME ── */
+    #screen-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 28px; background: radial-gradient(ellipse at 50% 35%, rgba(128,72,240,0.12) 0%, transparent 65%); }
+    .welcome-orb {
+      position: relative; width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #C8BBFA, #8048F0 55%, #4A1590);
+      box-shadow: 0 0 50px rgba(128,72,240,0.28), 0 0 100px rgba(128,72,240,0.1), inset -8px -12px 30px rgba(40,10,80,0.4);
+      margin-bottom: 32px; animation: orb-float 4s ease-in-out infinite;
+    }
+    .welcome-orb::before { content: ''; position: absolute; inset: -18px; border-radius: 50%; border: 1px solid rgba(128,72,240,0.18); }
+    .welcome-orb::after { content: ''; position: absolute; inset: -36px; border-radius: 50%; border: 1px solid rgba(128,72,240,0.08); }
+    @keyframes orb-float { 0%,100% { transform: translateY(0) scale(1); box-shadow: 0 0 60px rgba(128,72,240,0.3); } 50% { transform: translateY(-6px) scale(1.03); box-shadow: 0 0 80px rgba(128,72,240,0.4); } }
+    .w-logo { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--cream3); margin-bottom: 8px; }
+    .w-title { font-size: 30px; font-weight: 500; text-align: center; line-height: 1.2; letter-spacing: -0.4px; margin-bottom: 12px; }
+    .w-sub { font-size: 15px; font-weight: 300; color: var(--cream3); text-align: center; line-height: 1.6; max-width: 260px; margin-bottom: 44px; }
+
+    /* ── SELECT LISTS (Intent / Sub-Scenario) ── */
+    .select-inner { padding: 116px 20px 40px; display: flex; flex-direction: column; }
+    .screen-label { font-size: 13px; font-weight: 500; letter-spacing: var(--label-track); color: var(--amber2); margin-bottom: 12px; }
+    .screen-h1 { font-size: 30px; font-weight: 500; line-height: 1.22; letter-spacing: -0.4px; margin-bottom: 6px; }
+    .screen-sub { font-size: 15px; font-weight: 300; color: var(--cream3); line-height: 1.5; margin-bottom: 26px; }
+    .select-list { display: flex; flex-direction: column; gap: 10px; }
+    .select-row {
+      display: flex; align-items: center; gap: 14px; padding: 18px;
+      background: var(--surface-grad), var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
+      position: relative; overflow: hidden;
+    }
+    .select-row:active { transform: scale(0.98); }
+    .select-row.sel { border-color: rgba(128,72,240,0.5); background: var(--amber-dim); }
+    .select-emoji {
+      width: 46px; height: 46px; border-radius: var(--r-sm);
+      background: linear-gradient(150deg, rgba(128,72,240,0.16), rgba(128,72,240,0.05));
+      border: 1px solid rgba(128,72,240,0.14);
+      display: flex; align-items: center; justify-content: center; font-size: 21px; flex-shrink: 0;
+    }
+    .select-row.sel .select-emoji { background: rgba(128,72,240,0.2); }
+    .select-text { flex: 1; min-width: 0; }
+    .select-name { font-size: 15px; font-weight: 500; color: var(--cream); margin-bottom: 3px; letter-spacing: -0.1px; }
+    .select-desc { font-size: 13px; font-weight: 300; color: var(--cream3); }
+    .select-arrow {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(246,243,250,0.05); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--cream3); transition: all 0.2s ease;
+    }
+    .select-row.sel .select-arrow, .select-row:hover .select-arrow {
+      color: #F6F3FA; background: var(--amber-grad); border-color: transparent; transform: translateX(2px);
+    }
+
+    /* ── QUESTIONS ── */
+    #screen-questions { padding: 0; }
+    .q-inner { padding: 116px 20px 48px; display: flex; flex-direction: column; gap: 34px; }
+    .q-head { font-size: 30px; font-weight: 500; letter-spacing: -0.4px; margin-bottom: 6px; }
+    .q-intro { font-size: 14px; font-weight: 300; color: var(--cream3); }
+    .q-section { display: flex; flex-direction: column; gap: 14px; }
+    .q-num-row { display: flex; align-items: center; gap: 11px; }
+    .q-num {
+      width: 26px; height: 26px; border-radius: 50%; background: transparent; border: 1.5px solid rgba(128,72,240,0.45);
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--amber2); flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+    .q-num.done { background: var(--amber-grad); color: #F6F3FA; border-color: transparent; }
+    .q-num.done::after { content: '✓'; font-size: 11px; }
+    .q-num.done span { display: none; }
+    .q-label { font-size: 17px; font-weight: 500; color: var(--cream); letter-spacing: -0.2px; }
+
+    .tier-pills { display: flex; flex-direction: column; gap: 10px; }
+    .tier-pill {
+      display: flex; align-items: center; gap: 13px; padding: 16px;
+      background: var(--surface-grad), var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm);
+      cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
+    }
+    .tier-pill:active { transform: scale(0.98); }
+    .tier-pill.sel { border-color: rgba(128,72,240,0.5); background: var(--amber-dim); }
+    .tier-dot {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(246,243,250,0.22);
+      display: flex; align-items: center; justify-content: center; font-size: 10px; color: transparent; transition: all 0.2s ease;
+    }
+    .tier-pill.sel .tier-dot { background: var(--amber-grad); border-color: transparent; }
+    .tier-pill.sel .tier-dot::after { content: '✓'; color: #F6F3FA; font-size: 10px; font-weight: 700; }
+    .tier-pill-info { flex: 1; }
+    .tier-pill-name { font-size: 15px; font-weight: 500; color: var(--cream); letter-spacing: -0.1px; }
+    .tier-pill-range { font-size: 13px; font-weight: 300; color: var(--cream3); margin-top: 2px; }
+
+    .timing-chips { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .timing-chip {
+      padding: 15px 8px; background: var(--surface-grad), var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm);
+      cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease; text-align: center;
+    }
+    .timing-chip:active { transform: scale(0.98); }
+    .timing-chip.sel { border-color: rgba(128,72,240,0.5); background: var(--amber-dim); }
+    .timing-chip-label { font-size: 13px; font-weight: 400; color: var(--cream); }
+    .timing-chip.sel .timing-chip-label { color: var(--amber2); font-weight: 500; }
+
+    .salary-wrap { display: flex; flex-direction: column; gap: 12px; padding: 20px 18px 18px; background: var(--surface-grad), var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+    .salary-label-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .salary-value { font-size: 30px; font-weight: 500; letter-spacing: -0.6px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .salary-sub { font-size: 12px; font-weight: 400; letter-spacing: var(--label-track); color: var(--cream3); }
+    .salary-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--amber) 0%, var(--amber) 3%, var(--surface2) 3%); outline: none; cursor: pointer; }
+    .salary-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--amber-grad); cursor: pointer; box-shadow: var(--shadow-glow); border: 2px solid rgba(255,255,255,0.25); }
+    .salary-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--amber-grad); cursor: pointer; box-shadow: var(--shadow-glow); border: 2px solid rgba(255,255,255,0.25); }
+    .salary-ticks { display: flex; justify-content: space-between; }
+    .salary-tick { font-size: 10px; color: var(--cream3); }
+
+    /* number-entry (EMI) */
+    .num-wrap {
+      display: flex; align-items: stretch; background: var(--surface-grad), var(--surface);
+      border: 1px solid var(--border2); border-radius: var(--r-sm); overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .num-wrap:focus-within { border-color: rgba(128,72,240,0.6); box-shadow: 0 0 0 3px rgba(128,72,240,0.14); }
+    .num-prefix { padding: 0 16px; display: flex; align-items: center; font-size: 17px; font-weight: 500; color: var(--cream); border-right: 1px solid var(--border); background: rgba(246,243,250,0.03); }
+    .num-input { flex: 1; min-width: 0; padding: 18px 16px; background: transparent; border: none; outline: none; font-family: var(--font); font-size: 17px; font-weight: 500; color: var(--cream); letter-spacing: 0.02em; }
+    .num-input::placeholder { color: var(--muted); font-weight: 300; }
+
+    /* ── CLARITY CARD FRONT: staged reveal ── */
+    .fc-beat { opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fc-beat.show { opacity: 1; transform: translateY(0); }
+    .fc-pct-block { padding: 14px 16px; background: rgba(128,72,240,0.07); border: 1px solid rgba(128,72,240,0.22); border-radius: var(--r-sm); margin: 16px 0; }
+    .fc-pct-text { font-size: 14px; font-weight: 300; color: var(--cream); line-height: 1.5; }
+    .fc-pct-text strong { color: var(--amber2); font-weight: 600; }
+    .fc-qualifier { font-size: 13px; font-weight: 500; color: var(--amber2); margin-top: 6px; line-height: 1.45; }
+    .fc-fallback { font-size: 13px; font-weight: 300; color: var(--cream3); margin-top: 8px; line-height: 1.5; padding-top: 8px; border-top: 1px solid rgba(246,243,250,0.08); }
+    .fc-fallback strong { color: var(--cream); font-weight: 500; }
+
+    .q-continue-wrap { padding: 0 0 8px; }
+    .q-continue { opacity: 0.35; pointer-events: none; box-shadow: none; }
+    .q-continue.enabled { opacity: 1; pointer-events: all; box-shadow: var(--shadow-glow); }
+
+    /* ── CLARITY CARD SCREEN ── */
+    #screen-clarity { background: transparent; }
+    .clarity-glow {
+      position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 360px; height: 360px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(128,72,240,0.14) 0%, transparent 68%); pointer-events: none;
+    }
+    .clarity-inner { padding: 116px 20px 40px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
+    .clarity-tag { font-size: 13px; font-weight: 500; letter-spacing: var(--label-track); color: var(--amber2); margin-bottom: 18px; }
+
+    .paths-inner { padding: 116px 20px 40px; display: flex; flex-direction: column; }
+    .paths-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+    .path-card { display: flex; gap: 14px; padding: 18px; background: var(--surface-grad), var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+    .path-icon {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: var(--r-sm);
+      background: linear-gradient(150deg, rgba(128,72,240,0.18), rgba(128,72,240,0.06)); border: 1px solid rgba(128,72,240,0.16);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+    }
+    .path-icon.num { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--amber2); font-size: 17px; }
+    .path-body { flex: 1; min-width: 0; }
+    .path-title { font-size: 15px; font-weight: 500; color: var(--cream); margin-bottom: 4px; letter-spacing: -0.1px; }
+    .path-desc { font-size: 13px; font-weight: 300; color: var(--cream3); line-height: 1.55; }
+
+    .clarity-card {
+      position: relative; width: 100%; margin-bottom: 18px; background: var(--card-grad);
+      border: 1px solid rgba(128,72,240,0.28); border-radius: var(--r); overflow: hidden;
+      padding: 32px 28px 28px; min-height: 380px; display: flex; flex-direction: column; box-shadow: var(--shadow-lift);
+    }
+    .clarity-card::before {
+      content: ''; position: absolute; top: 90px; left: -40px; width: 300px; height: 220px;
+      background: radial-gradient(ellipse, rgba(128,72,240,0.16) 0%, transparent 65%); pointer-events: none;
+    }
+    .clarity-card::after {
+      content: 'kyfr'; position: absolute; bottom: 20px; right: 26px; font-family: var(--serif); font-style: italic;
+      font-size: 17px; color: rgba(246,243,250,0.14); pointer-events: none;
+    }
+    .fc-wait { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 18px; color: var(--amber2); margin-bottom: 14px; }
+    .fc-reframe { font-size: 16px; font-weight: 300; color: var(--cream3); line-height: 1.6; margin-bottom: 20px; }
+    .fc-reframe strong { color: var(--cream); font-weight: 500; }
+    .fc-num-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; position: relative; flex-wrap: wrap; }
+    .fc-num { font-size: 76px; font-weight: 300; line-height: 1; letter-spacing: -2px; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; overflow-wrap: anywhere; max-width: 100%; }
+    .fc-num.smaller { font-size: 56px; letter-spacing: -1.5px; }
+    .fc-num.tiny { font-size: 42px; letter-spacing: -1px; }
+    .fc-unit { font-size: 16px; font-weight: 300; color: var(--cream3); }
+    .fc-split { font-size: 13px; font-weight: 300; color: var(--muted); margin-bottom: 12px; }
+    .fc-close { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--cream2); line-height: 1.5; }
+    .fc-disclaimer { font-size: 12px; font-weight: 300; color: var(--muted); text-align: center; margin-bottom: 20px; }
+
+    /* ── SIGN IN ── */
+    #screen-signin { background: var(--bg); }
+    .si-inner { padding: 116px 20px 40px; display: flex; flex-direction: column; min-height: 100%; }
+    .si-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; background: var(--amber-dim); border: 1px solid rgba(128,72,240,0.2); border-radius: 999px; margin-bottom: 16px; align-self: flex-start; }
+    .si-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .si-badge-text { font-size: 12px; font-weight: 500; color: var(--amber2); letter-spacing: var(--label-track); }
+    .si-title { font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: -0.4px; margin-bottom: 10px; }
+    .si-sub { font-size: 15px; font-weight: 300; color: var(--cream3); line-height: 1.55; margin-bottom: 26px; }
+    .phone-wrap {
+      display: flex; align-items: stretch; background: var(--surface-grad), var(--surface); border: 1px solid var(--border2);
+      border-radius: var(--r-sm); overflow: hidden; margin-bottom: 16px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .phone-wrap:focus-within { border-color: rgba(128,72,240,0.6); box-shadow: 0 0 0 3px rgba(128,72,240,0.14); }
+    .phone-prefix { padding: 0 16px; display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 500; color: var(--cream); border-right: 1px solid var(--border); background: rgba(246,243,250,0.03); white-space: nowrap; }
+    .phone-input { flex: 1; min-width: 0; padding: 19px 16px; background: transparent; border: none; outline: none; font-family: var(--font); font-size: 17px; font-weight: 500; color: var(--cream); letter-spacing: 0.06em; }
+    .phone-input::placeholder { color: var(--muted); font-weight: 300; letter-spacing: 0.02em; }
+    .si-privacy { font-size: 13px; font-weight: 400; color: var(--cream3); text-align: center; line-height: 1.5; margin-bottom: 26px; }
+    .spacer { flex: 1; }
+
+    /* ── OTP ── */
+    #screen-otp { background: transparent; }
+    .otp-inner { padding: 116px 20px 40px; display: flex; flex-direction: column; }
+    .otp-digits { display: flex; gap: 6px; margin-bottom: 16px; }
+    .otp-d {
+      flex: 1; min-width: 0; height: 54px; background: var(--surface-grad), var(--surface); border: 1px solid var(--border2);
+      border-radius: var(--r-sm); color: var(--cream); font-family: var(--font); font-size: 20px; font-weight: 500;
+      text-align: center; outline: none; -webkit-appearance: none; transition: border-color 0.2s, box-shadow 0.2s; padding: 0;
+    }
+    .otp-d:focus { border-color: rgba(128,72,240,0.6); box-shadow: 0 0 0 3px rgba(128,72,240,0.14); }
+    .otp-d.filled { background: var(--amber-dim); border-color: rgba(128,72,240,0.35); }
+    .otp-resend { font-size: 13px; font-weight: 300; color: var(--muted); text-align: center; margin-bottom: 16px; }
+    .otp-resend span { color: var(--amber2); cursor: pointer; font-weight: 500; }
+
+    /* ── KYFR CHAT ── */
+    #screen-chat { display: flex; flex-direction: column; padding: 0; }
+    .chat-head { flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 70px 16px 14px; background: rgba(10,4,16,0.6); backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--border); }
+    .chat-avatar { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #C8BBFA, #8048F0 55%, #4A1590); box-shadow: inset -4px -6px 14px rgba(40,10,80,0.4); flex-shrink: 0; }
+    .chat-head-info { flex: 1; min-width: 0; }
+    .chat-name { font-size: 16px; font-weight: 600; color: var(--cream); letter-spacing: -0.2px; }
+    .chat-status { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 400; letter-spacing: var(--label-track); color: var(--green); margin-top: 2px; }
+    .chat-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .chat-restart {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: rgba(246,243,250,0.05); border: 1px solid var(--border);
+      color: var(--cream3); font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s var(--ease), background 0.15s ease;
+    }
+    .chat-restart:active { transform: scale(0.92); background: rgba(246,243,250,0.09); }
+    .chat-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-scroll::-webkit-scrollbar { display: none; }
+    .chat-day { font-size: 12px; font-weight: 400; letter-spacing: var(--label-track); color: var(--muted); text-align: center; margin-bottom: 6px; }
+    .cmsg { max-width: 82%; padding: 12px 15px; font-size: 14px; font-weight: 300; line-height: 1.5; animation: msg-in 0.42s var(--ease); border-radius: var(--r-sm); }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .cmsg.bot { align-self: flex-start; background: rgba(255,255,255,0.065); border: 1px solid var(--border); border-radius: var(--r-sm) var(--r-sm) var(--r-sm) 6px; color: var(--cream); }
+    .cmsg.bot strong { color: var(--amber2); font-weight: 600; }
+    .cmsg.me { align-self: flex-end; background: var(--amber); border-radius: var(--r-sm) var(--r-sm) 6px var(--r-sm); box-shadow: var(--shadow-glow); color: #F6F3FA; font-weight: 400; }
+    .chat-typing-row { align-self: flex-start; display: none; gap: 4px; padding: 12px 15px; background: rgba(255,255,255,0.065); border: 1px solid var(--border); border-radius: var(--r-sm) var(--r-sm) var(--r-sm) 6px; }
+    .chat-typing-row.show { display: flex; }
+    .chat-typing-row span { width: 6px; height: 6px; border-radius: 50%; background: var(--cream3); animation: typing-bounce 1.1s infinite ease-in-out; }
+    .chat-typing-row span:nth-child(2) { animation-delay: 0.15s; }
+    .chat-typing-row span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes typing-bounce { 0%,60%,100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-3px); opacity: 1; } }
+    .chat-quick { flex-shrink: 0; display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; }
+    .chat-quick::-webkit-scrollbar { display: none; }
+    .quick-chip {
+      flex-shrink: 0; padding: 10px 16px; background: rgba(128,72,240,0.1); border: 1px solid rgba(128,72,240,0.3); border-radius: 999px;
+      font-family: var(--font); font-size: 13px; font-weight: 400; color: var(--amber2); cursor: pointer; white-space: nowrap;
+      transition: transform 0.15s var(--ease), background 0.15s ease;
+    }
+    .quick-chip:active { transform: scale(0.96); background: rgba(128,72,240,0.18); }
+    .chat-inputbar { flex-shrink: 0; display: flex; gap: 8px; align-items: stretch; padding: 8px 16px 26px; border-top: 1px solid var(--border); background: rgba(10,4,16,0.6); backdrop-filter: var(--glass-blur); }
+    .chat-input { flex: 1; min-width: 0; padding: 13px 16px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 999px; font-family: var(--font); font-size: 14px; font-weight: 300; color: var(--cream); outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .chat-input:focus { border-color: rgba(128,72,240,0.5); box-shadow: 0 0 0 3px rgba(128,72,240,0.12); }
+    .chat-input::placeholder { color: var(--muted); }
+    .chat-send { width: 46px; flex-shrink: 0; background: var(--brand-grad); color: #F6F3FA; border: none; border-radius: 50%; box-shadow: var(--shadow-glow); font-size: 17px; font-weight: 500; cursor: pointer; transition: transform 0.15s var(--ease), box-shadow 0.15s ease; }
+    .chat-send:active { transform: scale(0.92); }
+
+    /* ── SHARED BUTTONS ── */
+    .btn-p {
+      width: 100%; padding: 17px 16px; background: var(--brand-grad); color: #F6F3FA; font-family: var(--font); font-size: 15px; font-weight: 500;
+      letter-spacing: var(--label-track); border: none; border-radius: var(--r-btn); cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease, opacity 0.2s ease; box-shadow: var(--shadow-glow);
+    }
+    .btn-p:active { transform: scale(0.98); box-shadow: 0 4px 16px rgba(128,72,240,0.18); }
+    .btn-p:disabled { opacity: 0.35; pointer-events: none; box-shadow: none; }
+
+    .toast {
+      position: absolute; bottom: 24px; left: 20px; right: 20px; background: rgba(31,20,41,0.85); backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border2); color: var(--cream); padding: 12px 16px; border-radius: var(--r-sm); font-size: 13px; font-weight: 400;
+      text-align: center; z-index: 999; opacity: 0; transform: translateY(16px); transition: all 0.42s var(--ease); pointer-events: none; box-shadow: var(--shadow-soft);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+  </style>
+</head>
+<body>
+
+<div class="bezel-wrap">
+  <div class="bezel"></div>
+  <div class="bezel-vol"></div>
+  <div class="bezel-vol"></div>
+  <div class="bezel-vol"></div>
+  <div class="bezel-power"></div>
+  <div class="bezel-island"></div>
+
+  <div class="status-bar">
+    <div class="status-time">9:41</div>
+    <div class="status-icons">
+      <svg viewBox="0 0 17 12"><path d="M1 4.5C3.5 2 6.5.5 8.5.5S13.5 2 16 4.5L14.5 6C12.5 4 10.5 3 8.5 3S4.5 4 2.5 6L1 4.5Z"/><path d="M3.5 7C5 5.5 6.7 4.5 8.5 4.5S12 5.5 13.5 7L12 8.5C11 7.5 9.8 7 8.5 7S6 7.5 5 8.5L3.5 7Z"/><circle cx="8.5" cy="10.5" r="1.5"/></svg>
+      <svg viewBox="0 0 25 12"><rect x="0" y="1" width="22" height="10" rx="2" stroke="currentColor" stroke-width="1" fill="none" opacity="0.4"/><rect x="1" y="2" width="18" height="8" rx="1" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor" opacity="0.4"/></svg>
+    </div>
+  </div>
+
+  <div class="prog-dots" id="progDots" style="display:none">
+    <div class="prog-dot" id="dot0"></div>
+    <div class="prog-dot" id="dot1"></div>
+    <div class="prog-dot" id="dot2"></div>
+    <div class="prog-dot" id="dot3"></div>
+    <div class="prog-dot" id="dot4"></div>
+  </div>
+
+  <div id="app">
+
+    <!-- SPLASH -->
+    <div class="screen active" id="screen-splash">
+      <div class="splash-center">
+        <div class="splash-orb" id="splashOrb"></div>
+        <div class="splash-mark" id="splashMark">kyfr</div>
+        <div class="splash-headline" id="splashHeadline">No pressure.<br><em>No judgement.</em></div>
+        <div class="splash-sub" id="splashSub">Only clarity.</div>
+      </div>
+      <button class="btn-p splash-cta" id="splashCta" onclick="goTo('signin')">Let's find out →</button>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="screen" id="screen-signin">
+      <button class="back" onclick="goTo('splash')">‹</button>
+      <div class="si-inner">
+        <div class="si-title">Let's get you started.</div>
+        <div class="si-sub">No pressure — just your number.</div>
+        <div class="phone-wrap">
+          <div class="phone-prefix">🇮🇳 +91</div>
+          <input class="phone-input" id="phoneInput" type="tel" maxlength="10" inputmode="numeric" placeholder="98765 43210" oninput="onPhone(this)" onkeydown="if(event.key==='Enter'&&!document.getElementById('sendBtn').disabled)sendOtp()"/>
+        </div>
+        <div class="si-privacy">We only use your number to save your plan. No spam.</div>
+        <div class="spacer"></div>
+        <button class="btn-p" id="sendBtn" onclick="sendOtp()" disabled>Send OTP →</button>
+      </div>
+    </div>
+
+    <!-- OTP -->
+    <div class="screen" id="screen-otp">
+      <button class="back" onclick="goTo('signin')">‹</button>
+      <div class="otp-inner">
+        <div class="si-badge"><div class="si-dot"></div><div class="si-badge-text">OTP sent</div></div>
+        <div class="si-title" style="margin-bottom:6px">Check your messages.</div>
+        <div class="si-sub">6-digit code sent to +91 <span id="otpNum"></span></div>
+        <div class="otp-digits" id="otpDigits"></div>
+        <div class="otp-resend">Didn't get it? <span id="resendLink" onclick="resendOtp()">Resend in <span id="timerNum">30</span>s</span></div>
+        <div class="spacer"></div>
+        <button class="btn-p" id="verifyBtn" onclick="verifyOtp()" disabled>Verify & Save →</button>
+      </div>
+    </div>
+
+    <!-- WELCOME -->
+    <div class="screen" id="screen-welcome">
+      <button class="back" onclick="goTo('otp')">‹</button>
+      <div class="welcome-orb"></div>
+      <div class="w-logo">kyfr</div>
+      <div class="w-title">What's holding<br>you back?</div>
+      <div class="w-sub">Answer a few questions. See your goal in daily terms that make it real.</div>
+      <button class="btn-p" style="max-width:280px" onclick="goTo('select')">Let's find out →</button>
+    </div>
+
+    <!-- INTENT SELECT -->
+    <div class="screen" id="screen-select">
+      <button class="back" onclick="goTo('welcome')">‹</button>
+      <div class="select-inner">
+        <div class="screen-label">Meet us where you are</div>
+        <div class="screen-h1">What's on your mind?</div>
+        <div class="screen-sub">Pick the question you want answered.</div>
+        <div class="select-list" id="intentList"></div>
+      </div>
+    </div>
+
+    <!-- SUB-SCENARIO SELECT (Big Purchase) -->
+    <div class="screen" id="screen-subselect">
+      <button class="back" onclick="goTo('select')">‹</button>
+      <div class="select-inner">
+        <div class="screen-label">Big Purchase</div>
+        <div class="screen-h1">What's the big purchase?</div>
+        <div class="screen-sub">Pick what you're saving for.</div>
+        <div class="select-list" id="subList"></div>
+      </div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div class="screen" id="screen-questions">
+      <button class="back" id="qBack" onclick="goTo('select')">‹</button>
+      <div class="q-inner">
+        <div>
+          <div class="q-head">Tell us a bit more.</div>
+          <div class="q-intro">Each answer sharpens your number.</div>
+        </div>
+
+        <div class="q-section" id="q1-section">
+          <div class="q-num-row">
+            <div class="q-num" id="q1-num"><span>1</span></div>
+            <div class="q-label" id="q1-label">—</div>
+          </div>
+          <div id="q1-body"></div>
+        </div>
+
+        <div class="q-section" id="q2-section">
+          <div class="q-num-row">
+            <div class="q-num" id="q2-num"><span>2</span></div>
+            <div class="q-label" id="q2-label">—</div>
+          </div>
+          <div id="q2-body"></div>
+        </div>
+
+        <div class="q-section" id="q3-section">
+          <div class="q-num-row">
+            <div class="q-num done" id="q3-num"><span>3</span></div>
+            <div class="q-label">What is your average monthly income?</div>
+          </div>
+          <div class="salary-wrap">
+            <div class="salary-label-row">
+              <div class="salary-value" id="salaryLabel">₹50K/mo</div>
+              <div class="salary-sub">take-home pay</div>
+            </div>
+            <input class="salary-slider" id="salarySlider" type="range" min="5000" max="1500000" step="5000" value="50000" oninput="onSalary(this)"/>
+            <div class="salary-ticks">
+              <div class="salary-tick">₹5K</div>
+              <div class="salary-tick">₹5L</div>
+              <div class="salary-tick">₹10L</div>
+              <div class="salary-tick">₹15L</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-continue-wrap">
+          <button class="btn-p q-continue" id="continueBtn" onclick="goToClarity()">See my clarity card →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLARITY CARD -->
+    <div class="screen" id="screen-clarity">
+      <button class="back" onclick="goTo('questions')" style="z-index:10">‹</button>
+      <div class="clarity-glow"></div>
+      <div class="clarity-inner">
+        <div class="clarity-tag">Your Clarity Card</div>
+        <div class="clarity-card" id="clarityCard"></div>
+        <div class="fc-disclaimer">This is a scenario, not a promise.</div>
+        <button class="btn-p" onclick="goToPaths()">See how to get there →</button>
+      </div>
+    </div>
+
+    <!-- 3 WAYS TO GET THERE -->
+    <div class="screen" id="screen-paths">
+      <button class="back" onclick="goTo('clarity')">‹</button>
+      <div class="paths-inner">
+        <div class="clarity-tag">3 Ways To Get There</div>
+        <div class="screen-h1" id="pathsH1" style="margin-bottom:8px">Same number, three routes.</div>
+        <div class="screen-sub" id="pathsSub" style="margin-bottom:24px">Pick one, or mix all three.</div>
+        <div class="paths-list" id="pathsList"></div>
+        <button class="btn-p" onclick="goToChat()">Continue to save →</button>
+      </div>
+    </div>
+
+    <!-- KYFR CHAT -->
+    <div class="screen" id="screen-chat">
+      <div class="chat-head">
+        <div class="chat-avatar"></div>
+        <div class="chat-head-info">
+          <div class="chat-name">Kyfr</div>
+          <div class="chat-status">online</div>
+        </div>
+        <button class="chat-restart" onclick="restart()" title="Start over">↺</button>
+      </div>
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-day">Today</div>
+        <div class="chat-typing-row" id="chatTypingRow"><span></span><span></span><span></span></div>
+      </div>
+      <div class="chat-quick" id="chatQuick"></div>
+      <div class="chat-inputbar">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Message Kyfr…" onkeydown="if(event.key==='Enter')sendChat()"/>
+        <button class="chat-send" onclick="sendChat()">→</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   DATA — four intents, Big Purchase has four sub-scenarios
+═══════════════════════════════════════════════ */
+const INTENTS = [
+  { key:'trip',     emoji:'✈️', name:'Can I take this trip?',        desc:'Trip' },
+  { key:'purchase', emoji:'🛍️', name:'Can I afford this?',           desc:'Big Purchase' },
+  { key:'invest',   emoji:'📈', name:'Am I building enough?',        desc:'Investment' },
+  { key:'emi',      emoji:'🏦', name:'Is this eating up my salary?', desc:'EMIs' }
+];
+
+const SUB_SCENARIOS = [
+  { key:'gadgets', emoji:'📱', name:'Gadgets',  desc:'New phone, laptop, gear' },
+  { key:'wedding', emoji:'💍', name:'Wedding',  desc:'Celebrate the big day' },
+  { key:'home',    emoji:'🏠', name:'Home',     desc:'Down payment on a place' },
+  { key:'buffer',  emoji:'🛟', name:'Buffer',   desc:'Your safety-net fund' }
+];
+
+const BIG_PURCHASE_FLOWS = ['gadgets','wedding','home','buffer'];
+
+const TIMING_STD = [ { label:'3 months', months:3 }, { label:'6 months', months:6 }, { label:'Over a year', months:12 } ];
+
+const FLOWS = {
+  trip: {
+    q1Label: "How big does this feel?",
+    tiers: [
+      { key:'weekend', label:'Weekend Escape', range:'Up to ₹20K', value:20000 },
+      { key:'big',     label:'Big Trip',       range:'₹70K',      value:70000 },
+      { key:'dream',   label:'Dream Vacation', range:'₹1L+',      value:100000 }
+    ],
+    q2Label: "When are you planning?",
+    timing: TIMING_STD,
+    itemNoun: 'trip',
+    rightToolCopy: 'a cashback or rewards card built for the category',
+    hasSplit: false, noFallback: false
+  },
+  gadgets: {
+    q1Label: "How much are you looking at?",
+    tiers: [
+      { key:'budget',   label:'Budget',    range:'Up to ₹30K', value:30000 },
+      { key:'midrange', label:'Midrange',  range:'₹70K',       value:70000 },
+      { key:'topspec',  label:'Top Spec',  range:'₹1L+',       value:100000 }
+    ],
+    q2Label: "When are you planning?",
+    timing: TIMING_STD,
+    itemNoun: 'gadget',
+    rightToolCopy: 'a cashback or rewards card built for the category',
+    hasSplit: false, noFallback: false
+  },
+  wedding: {
+    q1Label: "What's the budget range?",
+    tiers: [
+      { key:'intimate', label:'Intimate', range:'Up to ₹3L', value:300000 },
+      { key:'bigday',   label:'Big Day',  range:'₹7L',       value:700000 },
+      { key:'grand',    label:'Grand',    range:'₹12L+',     value:1200000 }
+    ],
+    q2Label: "When are you planning?",
+    timing: TIMING_STD,
+    itemNoun: 'wedding',
+    rightToolCopy: 'a cashback or rewards card built for the category',
+    hasSplit: true, noFallback: false
+  },
+  home: {
+    q1Label: "What's the price range?",
+    tiers: [
+      { key:'starter', label:'Starter', range:'Up to ₹60L', value:6000000 },
+      { key:'family',  label:'Family',  range:'₹90L',       value:9000000 },
+      { key:'premium', label:'Premium', range:'₹1.5Cr+',    value:15000000 }
+    ],
+    q2Label: "When are you planning?",
+    timing: [ { label:'1 year', months:12 }, { label:'2 years', months:24 }, { label:'3 years', months:36 } ],
+    itemNoun: 'home',
+    rightToolCopy: 'the right card — or the right account for a home fund',
+    hasSplit: true, noFallback: true
+  },
+  buffer: {
+    q1Label: "How many months of safety net do you want?",
+    tiers: [
+      { key:'starter',     label:'Starter Buffer',     range:'3 months of expenses',  monthsOfExpenses:3 },
+      { key:'comfortable', label:'Comfortable Buffer', range:'6 months of expenses',  monthsOfExpenses:6 },
+      { key:'full',        label:'Full Buffer',        range:'12 months of expenses', monthsOfExpenses:12 }
+    ],
+    q2Label: "When do you want this built by?",
+    timing: [ { label:'6 months', months:6 }, { label:'12 months', months:12 }, { label:'24 months', months:24 } ],
+    itemNoun: 'buffer',
+    hasSplit: false, noFallback: false
+  },
+  invest: {
+    q1Label: "What are you building toward?",
+    tiers: [
+      { key:'retirement', label:"Retirement Corner", range:'for the years after work',    goalPhrase:'retirement corner' },
+      { key:'wealth',      label:"Wealth Building",   range:'no fixed goal, just growth', goalPhrase:'wealth' },
+      { key:'child',       label:"Child's Future",    range:'for their milestones ahead', goalPhrase:"child's future" }
+    ],
+    q2Label: "When do you want it?",
+    timing: [ { label:'5 years', months:5 }, { label:'10 years', months:10 }, { label:'20 years', months:20 } ]
+  },
+  emi: {
+    q1Label: "Monthly take-home salary",
+    q2Label: "Monthly EMI outgo"
+  }
+};
+
+/* ═══════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════ */
+let S = { flow:null, tier:null, timing:null, salary:50000, emiSalary:null, emiOutgo:null };
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+const DOTS = { signin:0, otp:0, select:1, subselect:1, questions:2, clarity:3, paths:4 };
+const NO_DOTS = ['splash','welcome','chat'];
+
+function goTo(id) {
+  const cur = document.querySelector('.screen.active');
+  const nxt = document.getElementById('screen-' + id);
+  if (!nxt || cur === nxt) return;
+  cur.classList.remove('active');
+  cur.classList.add('exit');
+  setTimeout(() => cur.classList.remove('exit'), 350);
+  nxt.classList.add('active');
+  nxt.scrollTop = 0;
+
+  const dp = document.getElementById('progDots');
+  if (NO_DOTS.includes(id)) { dp.style.display = 'none'; }
+  else {
+    dp.style.display = 'flex';
+    const idx = DOTS[id] ?? 0;
+    document.querySelectorAll('.prog-dot').forEach((d,i) => {
+      d.classList.toggle('active', i === idx);
+      d.classList.toggle('done', i < idx);
+    });
+  }
+
+  if (id === 'select') renderIntents();
+  if (id === 'subselect') renderSubs();
+  if (id === 'questions') { renderQuestions(); document.getElementById('qBack').onclick = () => goTo(BIG_PURCHASE_FLOWS.includes(S.flow) ? 'subselect' : 'select'); }
+}
+
+/* ═══════════════════════════════════════════════
+   FORMATTING
+═══════════════════════════════════════════════ */
+function trimDec(x) { return x.toFixed(1).replace(/\.0$/, ''); }
+function fmtAmt(n) {
+  if (n >= 1e7) return '₹' + trimDec(n/1e7) + 'Cr';
+  if (n >= 1e5) return '₹' + trimDec(n/1e5) + 'L';
+  if (n >= 1e3) return '₹' + Math.round(n/1e3) + 'K';
+  return '₹' + Math.round(n);
+}
+function fmtPD(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+function fmtSalaryLabel(n) {
+  if (n >= 100000) return '₹' + trimDec(n/100000) + 'L/mo';
+  if (n >= 1000) return '₹' + Math.round(n/1000) + 'K/mo';
+  return '₹' + n + '/mo';
+}
+
+function counter(el, target, prefix, dur, isInt) {
+  const t0 = Date.now();
+  function tick() {
+    const p = Math.min((Date.now()-t0)/dur, 1);
+    const e = p>=1 ? 1 : 1-Math.pow(2,-10*p);
+    const v = Math.round(target*e);
+    el.textContent = prefix + v.toLocaleString('en-IN');
+    if (p<1) requestAnimationFrame(tick);
+    else el.textContent = prefix + Math.round(target).toLocaleString('en-IN');
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ═══════════════════════════════════════════════
+   INTENT / SUB-SCENARIO SELECT RENDER
+═══════════════════════════════════════════════ */
+function renderIntents() {
+  const list = document.getElementById('intentList');
+  list.innerHTML = '';
+  INTENTS.forEach(it => {
+    const row = document.createElement('div');
+    row.className = 'select-row' + (S.flow===it.key || (it.key==='purchase' && BIG_PURCHASE_FLOWS.includes(S.flow)) ? ' sel' : '');
+    row.innerHTML = `<div class="select-emoji">${it.emoji}</div>
+      <div class="select-text"><div class="select-name">${it.name}</div><div class="select-desc">${it.desc}</div></div>
+      <div class="select-arrow">›</div>`;
+    row.onclick = () => {
+      if (it.key === 'purchase') { goTo('subselect'); return; }
+      resetFlow(it.key);
+      goTo('questions');
+    };
+    list.appendChild(row);
+  });
+}
+
+function renderSubs() {
+  const list = document.getElementById('subList');
+  list.innerHTML = '';
+  SUB_SCENARIOS.forEach(sc => {
+    const row = document.createElement('div');
+    row.className = 'select-row' + (S.flow===sc.key ? ' sel' : '');
+    row.innerHTML = `<div class="select-emoji">${sc.emoji}</div>
+      <div class="select-text"><div class="select-name">${sc.name}</div><div class="select-desc">${sc.desc}</div></div>
+      <div class="select-arrow">›</div>`;
+    row.onclick = () => { resetFlow(sc.key); goTo('questions'); };
+    list.appendChild(row);
+  });
+}
+
+function resetFlow(key) {
+  S.flow = key; S.tier = null; S.timing = null; S.salary = 50000; S.emiSalary = null; S.emiOutgo = null;
+}
+
+/* ═══════════════════════════════════════════════
+   QUESTIONS RENDER
+═══════════════════════════════════════════════ */
+function renderQuestions() {
+  const f = FLOWS[S.flow];
+  document.getElementById('q1-label').textContent = f.q1Label;
+  document.getElementById('q2-label').textContent = f.q2Label;
+  const q3section = document.getElementById('q3-section');
+
+  if (S.flow === 'emi') {
+    q3section.style.display = 'none';
+    document.getElementById('q1-body').innerHTML = `
+      <div class="num-wrap"><div class="num-prefix">₹</div>
+        <input class="num-input" id="emiSalaryInput" type="text" inputmode="numeric" placeholder="e.g. 55,000" oninput="onEmiInput(this,'emiSalary')"/>
+      </div>`;
+    document.getElementById('q2-body').innerHTML = `
+      <div class="num-wrap"><div class="num-prefix">₹</div>
+        <input class="num-input" id="emiOutgoInput" type="text" inputmode="numeric" placeholder="e.g. 17,500" oninput="onEmiInput(this,'emiOutgo')"/>
+      </div>`;
+    if (S.emiSalary) document.getElementById('emiSalaryInput').value = S.emiSalary.toLocaleString('en-IN');
+    if (S.emiOutgo)  document.getElementById('emiOutgoInput').value = S.emiOutgo.toLocaleString('en-IN');
+  } else {
+    q3section.style.display = 'flex';
+    // Q1 tiers
+    const tierWrap = document.createElement('div');
+    tierWrap.className = 'tier-pills';
+    f.tiers.forEach(t => {
+      const pill = document.createElement('div');
+      pill.className = 'tier-pill' + (S.tier===t.key ? ' sel' : '');
+      pill.innerHTML = `<div class="tier-dot"></div>
+        <div class="tier-pill-info"><div class="tier-pill-name">${t.label}</div><div class="tier-pill-range">${t.range}</div></div>`;
+      pill.onclick = () => { S.tier=t.key; updateQNums(); checkContinue(); tierWrap.querySelectorAll('.tier-pill').forEach(x=>x.classList.remove('sel')); pill.classList.add('sel'); };
+      tierWrap.appendChild(pill);
+    });
+    const q1body = document.getElementById('q1-body');
+    q1body.innerHTML = '';
+    q1body.appendChild(tierWrap);
+
+    // Q2 timing
+    const timWrap = document.createElement('div');
+    timWrap.className = 'timing-chips';
+    f.timing.forEach((t,i) => {
+      const chip = document.createElement('div');
+      chip.className = 'timing-chip' + (S.timing===i ? ' sel' : '');
+      chip.innerHTML = `<div class="timing-chip-label">${t.label}</div>`;
+      chip.onclick = () => { S.timing=i; updateQNums(); checkContinue(); timWrap.querySelectorAll('.timing-chip').forEach(x=>x.classList.remove('sel')); chip.classList.add('sel'); };
+      timWrap.appendChild(chip);
+    });
+    const q2body = document.getElementById('q2-body');
+    q2body.innerHTML = '';
+    q2body.appendChild(timWrap);
+
+    // Q3 salary
+    const slider = document.getElementById('salarySlider');
+    slider.value = S.salary;
+    document.getElementById('salaryLabel').textContent = fmtSalaryLabel(S.salary);
+    paintSliderFill(slider);
+  }
+
+  updateQNums();
+  checkContinue();
+}
+
+function onEmiInput(inp, field) {
+  const raw = inp.value.replace(/\D/g,'').slice(0,8);
+  S[field] = raw ? parseInt(raw) : null;
+  inp.value = raw ? parseInt(raw).toLocaleString('en-IN') : '';
+  updateQNums();
+  checkContinue();
+}
+
+function updateQNums() {
+  if (S.flow === 'emi') {
+    document.getElementById('q1-num').classList.toggle('done', !!S.emiSalary);
+    document.getElementById('q2-num').classList.toggle('done', S.emiOutgo !== null && S.emiOutgo !== undefined);
+  } else {
+    document.getElementById('q1-num').classList.toggle('done', S.tier !== null);
+    document.getElementById('q2-num').classList.toggle('done', S.timing !== null);
+    document.getElementById('q3-num').classList.add('done');
+  }
+}
+
+function checkContinue() {
+  let ok;
+  if (S.flow === 'emi') ok = !!S.emiSalary && S.emiOutgo !== null && S.emiOutgo !== undefined;
+  else ok = S.tier !== null && S.timing !== null;
+  document.getElementById('continueBtn').classList.toggle('enabled', ok);
+}
+
+function onSalary(slider) {
+  S.salary = parseInt(slider.value);
+  document.getElementById('salaryLabel').textContent = fmtSalaryLabel(S.salary);
+  paintSliderFill(slider);
+}
+function paintSliderFill(slider) {
+  const min = parseInt(slider.min), max = parseInt(slider.max);
+  const pct = ((slider.value - min) / (max - min)) * 100;
+  slider.style.background = `linear-gradient(to right, var(--amber) 0%, var(--amber) ${pct}%, var(--surface2) ${pct}%)`;
+}
+
+/* ═══════════════════════════════════════════════
+   PERDAY-MODE MATH (trip / gadgets / wedding / home / buffer)
+═══════════════════════════════════════════════ */
+function perdayBand(pct) {
+  if (pct < 10)  return { key:'A', verb:'is only',     qualifier:'Barely a dent.',                                                          closing:"Maybe this isn't as far as it feels." };
+  if (pct <= 25) return { key:'B', verb:'is only',     qualifier:'Very doable, with intent.',                                                closing:"Maybe this isn't as far as it feels." };
+  if (pct <= 50) return { key:'C', verb:'works out to',qualifier:'Ambitious — real, but it will ask something of you.',                      closing:'Closer than it feels, with intent.' };
+  if (pct <= 100)return { key:'D', verb:'works out to',qualifier:'This timeline is tight. A few more months changes everything.',             closing:"The goal isn't too big. The runway is too short." };
+  const n = Math.round((pct/100)*10)/10;
+  const nStr = Number.isInteger(n) ? n.toFixed(0) : n.toFixed(1);
+  return { key:'E', verb:'would take', qualifier:`That's ${nStr}× what you take home.`, closing:'Stretch the months, and this number becomes yours.' };
+}
+
+function computePerDay(flowKey, baseAmount, months, salary) {
+  const perDay = Math.round(baseAmount / (months*30));
+  const pct = Math.round((perDay*30/salary)*100);
+  const band = perdayBand(pct);
+  let fallback = null;
+  const f = FLOWS[flowKey];
+  if (band.key === 'E' && !f.noFallback) {
+    const altMonths = Math.max(1, Math.ceil(baseAmount/salary));
+    const altPerDay = Math.round(baseAmount/(altMonths*30));
+    const altPct = Math.round((altPerDay*30/salary)*100);
+    fallback = { altMonths, altPerDay, altPct };
+  }
+  return { perDay, pct, band, fallback };
+}
+
+function flowCompute() {
+  const f = FLOWS[S.flow];
+  const tier = f.tiers ? f.tiers.find(t=>t.key===S.tier) : null;
+  const months = f.timing[S.timing].months;
+  const salary = S.salary;
+
+  if (S.flow === 'home') {
+    const propertyPrice = tier.value;
+    const downPayment = Math.round(propertyPrice*0.20);
+    const { perDay, pct, band, fallback } = computePerDay('home', downPayment, months, salary);
+    return { flowKey:'home', tier, months, salary, propertyPrice, downPayment, baseAmount:downPayment, perDay, pct, band, fallback, splitPerDay: Math.round(perDay/2) };
+  }
+  if (S.flow === 'buffer') {
+    const monthlyExpenses = Math.round(salary*0.60);
+    const target = monthlyExpenses * tier.monthsOfExpenses;
+    const { perDay, pct, band, fallback } = computePerDay('buffer', target, months, salary);
+    return { flowKey:'buffer', tier, months, salary, monthlyExpenses, target, baseAmount:target, perDay, pct, band, fallback };
+  }
+  // trip / gadgets / wedding
+  const baseAmount = tier.value;
+  const { perDay, pct, band, fallback } = computePerDay(S.flow, baseAmount, months, salary);
+  const out = { flowKey:S.flow, tier, months, salary, baseAmount, perDay, pct, band, fallback };
+  if (f.hasSplit) out.splitPerDay = Math.round(perDay/2);
+  return out;
+}
+
+function cardSaveFor(base) { return Math.round(base*0.03/100)*100; }
+
+/* ═══════════════════════════════════════════════
+   INVESTMENT MATH
+═══════════════════════════════════════════════ */
+function investBand(mult) {
+  if (mult < 1.5) return { key:'A', qualifier:'Early days — most of this is still what you put in.' };
+  if (mult <= 2.5) return { key:'B', qualifier:'A solid chunk of this is compounding, not your own money.' };
+  return { key:'C', qualifier:"Most of this number was never yours to save — it's growth." };
+}
+
+function investCompute() {
+  const f = FLOWS.invest;
+  const tier = f.tiers.find(t=>t.key===S.tier);
+  const horizonYears = f.timing[S.timing].months; // stored as years count here
+  const salary = S.salary;
+  const suggestedDaily = Math.round(salary*0.10/30);
+  const monthlyContribution = suggestedDaily*30;
+  const annualRate = 0.10, r = annualRate/12, n = horizonYears*12;
+  const FV = Math.round(monthlyContribution * (((Math.pow(1+r,n))-1)/r) * (1+r));
+  const totalContributed = monthlyContribution*n;
+  const gap = FV - totalContributed;
+  const growthMultiple = FV/totalContributed;
+  const band = investBand(growthMultiple);
+  return { tier, horizonYears, salary, suggestedDaily, monthlyContribution, FV, totalContributed, gap, growthMultiple, band };
+}
+
+/* ═══════════════════════════════════════════════
+   EMI MATH
+═══════════════════════════════════════════════ */
+function emiBand(days) {
+  if (days <= 3)  return { key:'A', qualifier:'Barely touches your month.',                          closing:'Plenty of room to breathe.' };
+  if (days <= 7)  return { key:'B', qualifier:'A third or less — manageable, with room.',             closing:"Comfortable, and there's slack if life happens." };
+  if (days <= 12) return { key:'C', qualifier:'More than a third of your working days go to this.',   closing:'Worth a look at trimming or refinancing.' };
+  if (days <= 18) return { key:'D', qualifier:'Over half your month. Tight.',                         closing:'This is the month bending around your EMIs.' };
+  return { key:'E', qualifier:'Nearly the whole month works for your EMIs.',                          closing:'Time to renegotiate — refinance, consolidate, or restructure.' };
+}
+
+function emiCompute() {
+  const salary = S.emiSalary, outgo = S.emiOutgo;
+  const days = Math.round((outgo/salary)*22);
+  const band = emiBand(days);
+  const overMonth = days > 22;
+  return { salary, outgo, days, band, overMonth };
+}
+
+/* ═══════════════════════════════════════════════
+   CLARITY CARD BUILD
+═══════════════════════════════════════════════ */
+let _cardAnim = { mode:null, target:0 };
+
+function goToClarity() {
+  buildClarityCard();
+  goTo('clarity');
+  revealClarityFront();
+}
+
+function reframeSentence(ctx) {
+  const f = FLOWS[ctx.flowKey];
+  const verb = ctx.band.verb;
+  switch (ctx.flowKey) {
+    case 'trip':
+      return `A <strong>${ctx.tier.label}</strong> trip — <strong>${fmtAmt(ctx.baseAmount)}</strong> — over <strong>${ctx.months}</strong> months ${verb}`;
+    case 'gadgets':
+      return `A <strong>${ctx.tier.label}</strong> gadget at <strong>${fmtAmt(ctx.baseAmount)}</strong> over <strong>${ctx.months}</strong> months ${verb}`;
+    case 'wedding':
+      return `A <strong>${ctx.tier.label}</strong> wedding at <strong>${fmtAmt(ctx.baseAmount)}</strong> over <strong>${ctx.months}</strong> months ${verb}`;
+    case 'home':
+      return `The down payment on your <strong>${ctx.tier.label}</strong> home — 20% of <strong>${fmtAmt(ctx.propertyPrice)}</strong> — over <strong>${ctx.months}</strong> months ${verb}`;
+    case 'buffer':
+      return `Your <strong>${ctx.tier.label}</strong> — <strong>${ctx.tier.monthsOfExpenses}</strong> months of expenses — built over <strong>${ctx.months}</strong> months ${verb}`;
+  }
+}
+
+function buildClarityCard() {
+  const card = document.getElementById('clarityCard');
+  const flow = S.flow;
+
+  if (flow === 'invest') {
+    const ctx = investCompute();
+    _cardAnim = { mode:'invest', ctx };
+    card.innerHTML = `
+      <div class="fc-wait fc-beat" id="fcBeat1">Wait.</div>
+      <div class="fc-beat" id="fcBeat2">
+        <div class="fc-reframe"><strong>${fmtPD(ctx.suggestedDaily)}</strong>/day toward your <strong>${ctx.tier.goalPhrase}</strong>, kept up for <strong>${ctx.horizonYears}</strong> years, becomes</div>
+        <div class="fc-num-row"><span class="fc-num tiny" id="fcNum">₹0</span></div>
+      </div>
+      <div class="fc-pct-block fc-beat" id="fcBeat3">
+        <div class="fc-pct-text">You'll have put in <strong>${fmtPD(ctx.totalContributed)}</strong> of that yourself — the other <strong>${fmtPD(ctx.gap)}</strong> is compounding, working without you.</div>
+        <div class="fc-qualifier">${ctx.band.qualifier}</div>
+      </div>
+      <div class="fc-beat" id="fcBeat4">
+        <div class="fc-close">This is a scenario, not a promise.</div>
+      </div>`;
+    return;
+  }
+
+  if (flow === 'emi') {
+    const ctx = emiCompute();
+    _cardAnim = { mode:'emi', ctx };
+    const overNote = ctx.overMonth
+      ? `<div class="fc-fallback">That's <strong>${(ctx.days/22).toFixed(1)}×</strong> a full working month going to EMIs.</div>`
+      : '';
+    card.innerHTML = `
+      <div class="fc-wait fc-beat" id="fcBeat1">Wait.</div>
+      <div class="fc-beat" id="fcBeat2">
+        <div class="fc-num-row"><span class="fc-num smaller" id="fcNum">0</span><span class="fc-unit">of your 22 working days</span></div>
+        <div class="fc-reframe" style="margin-top:8px">a month go straight to paying EMIs.</div>
+      </div>
+      <div class="fc-pct-block fc-beat" id="fcBeat3">
+        <div class="fc-qualifier" style="margin-top:0">${ctx.band.qualifier}</div>
+        ${overNote}
+      </div>
+      <div class="fc-beat" id="fcBeat4">
+        <div class="fc-close">${ctx.band.closing}</div>
+      </div>`;
+    return;
+  }
+
+  // perday-mode
+  const ctx = flowCompute();
+  _cardAnim = { mode:'perday', ctx };
+  const fallbackHtml = ctx.fallback
+    ? `<div class="fc-fallback">At <strong>${ctx.fallback.altMonths}</strong> months, this drops to <strong>${fmtPD(ctx.fallback.altPerDay)}/day</strong> — ${ctx.fallback.altPct}% of your take-home.</div>`
+    : '';
+  const splitHtml = (FLOWS[flow].hasSplit)
+    ? `<div class="fc-split">Planning it together? ${fmtPD(ctx.splitPerDay)}/day each.</div>`
+    : '';
+  card.innerHTML = `
+    <div class="fc-wait fc-beat" id="fcBeat1">Wait.</div>
+    <div class="fc-beat" id="fcBeat2">
+      <div class="fc-reframe">${reframeSentence(ctx)}</div>
+      <div class="fc-num-row"><span class="fc-num" id="fcNum">₹0</span><span class="fc-unit">per day.</span></div>
+    </div>
+    <div class="fc-pct-block fc-beat" id="fcBeat3">
+      <div class="fc-pct-text">That's <strong>${ctx.pct}%</strong> of your take-home.</div>
+      <div class="fc-qualifier">${ctx.band.qualifier}</div>
+      ${fallbackHtml}
+    </div>
+    <div class="fc-beat" id="fcBeat4">
+      ${splitHtml}
+      <div class="fc-close">${ctx.band.closing}</div>
+    </div>`;
+}
+
+function revealClarityFront() {
+  setTimeout(() => document.getElementById('fcBeat1').classList.add('show'), 150);
+  setTimeout(() => {
+    document.getElementById('fcBeat2').classList.add('show');
+    const numEl = document.getElementById('fcNum');
+    if (_cardAnim.mode === 'invest') counter(numEl, _cardAnim.ctx.FV, '₹', 1000);
+    else if (_cardAnim.mode === 'emi') counter(numEl, _cardAnim.ctx.days, '', 700);
+    else counter(numEl, _cardAnim.ctx.perDay, '₹', 900);
+  }, 550);
+  setTimeout(() => document.getElementById('fcBeat3').classList.add('show'), 1600);
+  setTimeout(() => document.getElementById('fcBeat4').classList.add('show'), 2100);
+}
+
+/* ═══════════════════════════════════════════════
+   3 WAYS TO GET THERE
+═══════════════════════════════════════════════ */
+function goToPaths() { buildPaths(); goTo('paths'); }
+
+function buildPaths() {
+  const list = document.getElementById('pathsList');
+  list.innerHTML = '';
+  const flow = S.flow;
+
+  if (flow === 'invest') {
+    const ctx = investCompute();
+    document.getElementById('pathsH1').textContent = `Your ${ctx.tier.label}, three ways.`;
+    document.getElementById('pathsSub').textContent = 'Ordered by effort — start wherever feels right.';
+    [
+      { n:1, title:'Small Decisions', desc:'Start small — even ₹100/day.' },
+      { n:2, title:'Smart Decisions', desc:'Right instrument for the horizon.' },
+      { n:3, title:'Planned Decisions', desc:'Auto-SIP + annual step-up.' }
+    ].forEach(p => list.appendChild(ladderCard(p)));
+    return;
+  }
+
+  if (flow === 'emi') {
+    const ctx = emiCompute();
+    document.getElementById('pathsH1').textContent = 'Win back your working days.';
+    document.getElementById('pathsSub').textContent = 'Ordered by effort — start wherever feels right.';
+    [
+      { n:1, title:'Small Decisions', desc:'+1 working day: skip impulse buys, pay above minimum.' },
+      { n:2, title:'Smart Decisions', desc:'+2 working days: refinance costly loans, close highest-interest first.' },
+      { n:3, title:'Planned Decisions', desc:'+5 working days: reduce EMI burden, debt-free sooner.' }
+    ].forEach(p => list.appendChild(ladderCard(p)));
+    return;
+  }
+
+  // perday-mode: 3 levers
+  const ctx = flowCompute();
+  const f = FLOWS[flow];
+  document.getElementById('pathsH1').textContent = `Your ${ctx.tier.label} ${f.itemNoun}, three ways.`;
+  document.getElementById('pathsSub').textContent = `Every route lands on the same ${fmtPD(ctx.perDay)}/day. Pick one, or mix all three.`;
+
+  const pd = fmtPD(ctx.perDay);
+  const levers = [];
+  levers.push({ icon:'🔁', title:'Automate It', desc:`Automate sending ${pd}/day toward your goal the moment your salary lands. Out of sight, into the fund.` });
+
+  if (flow === 'buffer') {
+    const yieldGain = Math.round((ctx.target/2) * 0.03 * (ctx.months/12) / 100) * 100;
+    levers.push({ icon:'🎯', title:'Right Tool', desc:`Put this in a high-liquidity option — a sweep-in FD or liquid fund — so it's there when you need it, and earns ~${fmtPD(yieldGain)} more along the way.` });
+  } else {
+    const cardSave = cardSaveFor(ctx.baseAmount);
+    levers.push({ icon:'🎯', title:'Right Tool', desc:`Put this spend on ${f.rightToolCopy} — that alone can save you ~${fmtPD(cardSave)} over the plan.` });
+  }
+
+  levers.push({ icon:'✂️', title:'Trim', desc:`Trim back one nice-to-have — a subscription, a takeout habit — by around ${pd}/day, and let the difference flow into the fund.` });
+
+  levers.forEach(l => {
+    const card = document.createElement('div');
+    card.className = 'path-card';
+    card.innerHTML = `<div class="path-icon">${l.icon}</div><div class="path-body"><div class="path-title">${l.title}</div><div class="path-desc">${l.desc}</div></div>`;
+    list.appendChild(card);
+  });
+}
+
+function ladderCard(p) {
+  const card = document.createElement('div');
+  card.className = 'path-card';
+  card.innerHTML = `<div class="path-icon num">${p.n}</div><div class="path-body"><div class="path-title">${p.title}</div><div class="path-desc">${p.desc}</div></div>`;
+  return card;
+}
+
+/* ═══════════════════════════════════════════════
+   PHONE / OTP
+═══════════════════════════════════════════════ */
+function onPhone(inp) {
+  inp.value = inp.value.replace(/\D/g,'').slice(0,10);
+  const ok = inp.value.length===10 && /^[6-9]/.test(inp.value);
+  document.getElementById('sendBtn').disabled = !ok;
+}
+function sendOtp() {
+  const v = document.getElementById('phoneInput').value;
+  document.getElementById('otpNum').textContent = v.replace(/(\d{5})(\d{5})/,'$1 $2');
+  buildOtp();
+  goTo('otp');
+  startTimer();
+  setTimeout(()=>toast('Demo: enter any 6 digits'),600);
+}
+function buildOtp() {
+  const wrap = document.getElementById('otpDigits');
+  wrap.innerHTML = '';
+  for (let i=0;i<6;i++) {
+    const inp = document.createElement('input');
+    inp.className='otp-d'; inp.type='tel'; inp.maxLength=1; inp.inputMode='numeric'; inp.pattern='[0-9]';
+    inp.addEventListener('input', () => {
+      inp.value = inp.value.replace(/\D/,'').slice(0,1);
+      inp.classList.toggle('filled', !!inp.value);
+      if (inp.value && inp.nextElementSibling) inp.nextElementSibling.focus();
+      checkOtp();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key==='Backspace') {
+        if (inp.value) { inp.value=''; inp.classList.remove('filled'); checkOtp(); }
+        else if (inp.previousElementSibling) { inp.previousElementSibling.focus(); inp.previousElementSibling.value=''; inp.previousElementSibling.classList.remove('filled'); checkOtp(); }
+      } else if (e.key==='ArrowLeft' && inp.previousElementSibling) inp.previousElementSibling.focus();
+      else if (e.key==='ArrowRight' && inp.nextElementSibling) inp.nextElementSibling.focus();
+    });
+    inp.addEventListener('paste', e => {
+      e.preventDefault();
+      const txt = (e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'');
+      [...txt.slice(0,6)].forEach((d,j) => { const t=wrap.children[j]; if (t) { t.value=d; t.classList.add('filled'); } });
+      const focus = wrap.children[Math.min(txt.length,5)]; if (focus) focus.focus();
+      checkOtp();
+    });
+    wrap.appendChild(inp);
+  }
+  wrap.children[0].focus();
+}
+function checkOtp() {
+  const all = [...document.querySelectorAll('.otp-d')].every(x=>x.value.length===1);
+  document.getElementById('verifyBtn').disabled = !all;
+}
+function verifyOtp() { goTo('welcome'); }
+let _timer=null;
+function startTimer() {
+  clearInterval(_timer); let s=30;
+  document.getElementById('resendLink').innerHTML = `Resend in <span id="timerNum">${s}</span>s`;
+  _timer = setInterval(() => {
+    s--;
+    const el = document.getElementById('timerNum');
+    if (el) el.textContent = s;
+    if (s<=0) { clearInterval(_timer); const rl=document.getElementById('resendLink'); if (rl) rl.textContent='Resend OTP'; }
+  }, 1000);
+}
+function resendOtp() { buildOtp(); startTimer(); toast('OTP resent!'); }
+
+/* ═══════════════════════════════════════════════
+   KYFR CHAT
+═══════════════════════════════════════════════ */
+let _chatCtx = null;
+
+function chatPush(text, who) {
+  const scroll = document.getElementById('chatScroll');
+  const typing = document.getElementById('chatTypingRow');
+  const el = document.createElement('div');
+  el.className = 'cmsg ' + who;
+  el.innerHTML = text;
+  scroll.insertBefore(el, typing);
+  scroll.scrollTop = scroll.scrollHeight;
+}
+function chatBotSays(text, delay) {
+  const typing = document.getElementById('chatTypingRow');
+  const scroll = document.getElementById('chatScroll');
+  setTimeout(() => { typing.classList.add('show'); scroll.scrollTop = scroll.scrollHeight; }, delay);
+  setTimeout(() => { typing.classList.remove('show'); chatPush(text,'bot'); }, delay+900);
+}
+
+function goToChat() { buildChat(); goTo('chat'); }
+
+function buildChat() {
+  const scroll = document.getElementById('chatScroll');
+  scroll.querySelectorAll('.cmsg').forEach(m=>m.remove());
+  document.getElementById('chatInput').value = '';
+  const quick = document.getElementById('chatQuick');
+  quick.innerHTML = '';
+
+  let opener, breakdown, quick1Label, quick1Reply, freeTextSuffix;
+
+  if (S.flow === 'invest') {
+    const ctx = investCompute();
+    _chatCtx = { mode:'invest', ctx };
+    opener = `Your <strong>${ctx.tier.label}</strong> plan is locked in — <strong>${fmtPD(ctx.suggestedDaily)}/day</strong> for <strong>${ctx.horizonYears} years</strong>, aiming at <strong>${fmtPD(ctx.FV)}</strong>.`;
+    breakdown = `Here's the math: ${fmtPD(ctx.suggestedDaily)}/day → ${fmtPD(ctx.monthlyContribution)}/month, compounded at a flat 10% p.a. illustrative rate for ${ctx.horizonYears*12} months = <strong>${fmtPD(ctx.FV)}</strong>. You put in ${fmtPD(ctx.totalContributed)} yourself — the rest, ${fmtPD(ctx.gap)}, is growth.`;
+    quick1Label = `Automate ${fmtPD(ctx.suggestedDaily)}/day`;
+    quick1Reply = `Smart move 🔁 In the real app I'd set up an auto-SIP for <strong>${fmtPD(ctx.suggestedDaily)}/day</strong> (${fmtPD(ctx.monthlyContribution)}/month) the moment your salary lands, stepping up every year.`;
+    freeTextSuffix = `your ${fmtPD(ctx.suggestedDaily)}/day plan`;
+  } else if (S.flow === 'emi') {
+    const ctx = emiCompute();
+    _chatCtx = { mode:'emi', ctx };
+    opener = `Your EMI picture is locked in — <strong>${ctx.days} of your 22 working days</strong> a month go straight to EMIs.`;
+    breakdown = `Here's the math: ${fmtPD(ctx.outgo)} ÷ ${fmtPD(ctx.salary)} × 22 working days = <strong>${ctx.days} days</strong> a month spent on EMIs.`;
+    quick1Label = `See how to free up 2 days`;
+    quick1Reply = `Got it 🔁 In the real app I'd flag your highest-interest EMI and map a refinance path — aiming to free up roughly <strong>2 working days</strong> a month.`;
+    freeTextSuffix = `your ${ctx.days}-day plan`;
+  } else {
+    const ctx = flowCompute();
+    const f = FLOWS[S.flow];
+    _chatCtx = { mode:'perday', ctx };
+    opener = `Your <strong>${ctx.tier.label} ${f.itemNoun}</strong> is locked in — <strong>${fmtPD(ctx.perDay)}/day</strong> at a steady ${ctx.months}-month pace.`;
+    breakdown = `Here's the math: ${fmtAmt(ctx.baseAmount)} ÷ (${ctx.months} months × 30 days) = <strong>${fmtPD(ctx.perDay)}/day</strong> — about ${ctx.pct}% of your take-home.`;
+    quick1Label = `Automate ${fmtPD(ctx.perDay)}/day`;
+    quick1Reply = `Smart move 🔁 In the real app I'd connect your bank and quietly move <strong>${fmtPD(ctx.perDay)}</strong> into your fund every day — out of sight, into the ${f.itemNoun}.`;
+    freeTextSuffix = `your ${fmtPD(ctx.perDay)}/day plan`;
+  }
+
+  chatBotSays(`Hey 👋 I'm Kyfr. Your clarity card is saved.`, 400);
+  chatBotSays(opener, 1800);
+  chatBotSays(`No pressure, no judgement — just tell me how you want to play it.`, 3400);
+
+  [
+    { label: quick1Label, reply: quick1Reply },
+    { label: 'Break down my plan', reply: breakdown },
+    { label: 'I have a question', reply: `Ask away. I'm a prototype today — but the real me will answer anything money.` }
+  ].forEach(q => {
+    const chip = document.createElement('button');
+    chip.className = 'quick-chip';
+    chip.textContent = q.label;
+    chip.onclick = () => { chatPush(q.label,'me'); chatBotSays(q.reply, 200); };
+    quick.appendChild(chip);
+  });
+
+  _chatCtx.freeTextSuffix = freeTextSuffix;
+}
+
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  chatPush(text.replace(/</g,'&lt;'), 'me');
+  chatBotSays(`Good question. This demo can't think yet — but the real Kyfr will. Meanwhile, ${_chatCtx.freeTextSuffix} is safe with me 🙂`, 300);
+}
+
+/* ═══════════════════════════════════════════════
+   UTILS
+═══════════════════════════════════════════════ */
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+function restart() {
+  S = { flow:null, tier:null, timing:null, salary:50000, emiSalary:null, emiOutgo:null };
+  document.getElementById('phoneInput').value = '';
+  document.getElementById('sendBtn').disabled = true;
+  goTo('welcome');
+}
+
+function revealSplash() {
+  const show = (id, delay) => setTimeout(() => document.getElementById(id).classList.add('show'), delay);
+  show('splashOrb', 100);
+  show('splashMark', 450);
+  show('splashHeadline', 700);
+  show('splashSub', 1050);
+  show('splashCta', 1400);
+}
+
+document.addEventListener('DOMContentLoaded', () => { revealSplash(); });
+</script>
+</body>
+</html>
